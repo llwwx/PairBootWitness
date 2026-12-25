@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "paired_units": 2,
+    "mean_delta": 1.0,
+    "ci_lower": 1.0,
+    "ci_upper": 1.0,
+    "draws": 200
+  },
+  "details": {
+    "confidence": 0.95,
+    "seed": 42
+  }
+}

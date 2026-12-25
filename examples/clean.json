@@ -1,0 +1,24 @@
+{
+  "before": [
+    {
+      "id": "a",
+      "value": 1
+    },
+    {
+      "id": "b",
+      "value": 4
+    }
+  ],
+  "after": [
+    {
+      "id": "b",
+      "value": 5
+    },
+    {
+      "id": "a",
+      "value": 2
+    }
+  ],
+  "draws": 200,
+  "min_lower": 0.9
+}
