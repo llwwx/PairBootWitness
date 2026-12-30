@@ -62,7 +62,7 @@ pairbootwitness examples/flagged.json
 
 ## 工作原理
 
-before 和 after 按唯一 id 对齐 value。对配对差值重采样，draws 在 100 到 10000 之间，confidence 大于 0 小于 1，可指定 min_lower。
+按唯一的样本 ID 对齐两批观测。配对不完整时报告缺项，避免分别重采样破坏同一样本前后的对应关系。配对完整后，用固定随机种子重采样差值或站点均值。
 
 ## 集成示例
 
@@ -106,7 +106,7 @@ pairbootwitness examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`before` 与 `after` 均为包含 `id` 和 `value` 的数组，每侧的 ID 不可重复。`draws` 为 100 到 10,000 的整数，`seed` 为非负整数，`confidence` 严格介于 0 和 1 之间。每次的重采样单元数乘以 `draws` 不得超过 2,000,000。可用 `min_lower` 约束区间下端。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -149,6 +149,10 @@ pairbootwitness [-h] [--version] [--json] input
 ## 适用范围与限制
 
 百分位区间假设重采样单元（配对样本或站点均值）独立且可交换。结果不能证明因果关系。
+
+## 相关项目
+
+[SciPy](https://github.com/scipy/scipy) 支持通用的配对自助法。PairBootWitness 先按样本 ID 核对配对完整性，再用指定的随机种子重采样配对差值或站点均值，计算百分位区间。
 
 ## 开发验证
 
