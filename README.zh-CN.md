@@ -1,20 +1,16 @@
-<div align="center">
-
-<img src="assets/banner.zh-CN.svg" alt="PairBootWitness · 明确配对样本 ID 后计算自助法置信区间" width="100%">
-
-**按配对样本或独立站点重采样，估计变化区间。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
-
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/PairBootWitness/actions/workflows/ci.yml)
+
+<img src="assets/banner.zh-CN.svg" alt="PairBootWitness · 每个站点只投一票" width="100%">
+
+**按 ID 配对前后测量值，再按站点重采样，避免同一地点的多个地块重复计权。**
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
-</div>
-
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+## 一分钟试跑
 
 北部站点有两个样方，南部只有一个。若直接对三个样方重采样，北部权重是南部的两倍。用 `clusters` 可让两站等权。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python pairbootwitness.py examples/sites.json --json
@@ -22,11 +18,20 @@ python pairbootwitness.py examples/sites.json --json
 
 [输入](examples/sites.json) → [完整报告](examples/sites.report.json)，`REVIEW`，退出码 `1`。
 
+<img src="assets/concept.zh-CN.svg" alt="北站均值 +4，南站 −2。等权均值为 +1，95% 区间从 −2 到 +4。" width="100%">
+
+> 宣布效果提升前先看下界。这里仅有两个独立站点，区间下界低于零。
+
+<details>
+<summary>查看 JSON 示例</summary>
+
 报告中的 `summary`
 
 ```json
 {"paired_units":3,"mean_delta":1.0,"ci_lower":-2.0,"ci_upper":4.0,"draws":500,"clusters":2}
 ```
+
+</details>
 
 ## 不同规模的站点如何计权？
 
@@ -40,7 +45,9 @@ python pairbootwitness.py examples/sites.json --json
 - 某个样本没有对应项。
 - 独立重采样丢失配对关系。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · before" width="100%">
+## 工作原理
+
+按唯一的样本 ID 对齐两批观测。配对不完整时报告缺项，避免分别重采样破坏同一样本前后的对应关系。配对完整后，用固定随机种子重采样差值或站点均值。
 
 ## 快速开始
 
@@ -58,11 +65,7 @@ pairbootwitness examples/clean.json --json
 pairbootwitness examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="PairBootWitness 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-按唯一的样本 ID 对齐两批观测。配对不完整时报告缺项，避免分别重采样破坏同一样本前后的对应关系。配对完整后，用固定随机种子重采样差值或站点均值。
+<img src="assets/demo.zh-CN.svg" alt="PairBootWitness 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -155,6 +158,8 @@ pairbootwitness [-h] [--version] [--json] input
 [SciPy](https://github.com/scipy/scipy) 支持通用的配对自助法。PairBootWitness 先按样本 ID 核对配对完整性，再用指定的随机种子重采样配对差值或站点均值，计算百分位区间。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

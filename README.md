@@ -1,20 +1,16 @@
-<div align="center">
-
-<img src="assets/banner.svg" alt="PairBootWitness · Estimate paired differences only over identical declared evaluation units." width="100%">
-
-**Bootstrap paired changes by sample or by independent site.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
-
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/PairBootWitness/actions/workflows/ci.yml)
+
+<img src="assets/banner.svg" alt="PairBootWitness · Give each site one vote" width="100%">
+
+**Pair measurements by ID and bootstrap by site when several plots share the same field conditions.**
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
-</div>
-
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+## One-minute demo
 
 Two plots share a northern site and one belongs to a southern site. Treating the three plots as independent gives the north twice the weight. Give each site one vote with `clusters`.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python pairbootwitness.py examples/sites.json --json
@@ -22,11 +18,20 @@ python pairbootwitness.py examples/sites.json --json
 
 [Input](examples/sites.json) → [Full report](examples/sites.report.json) · `REVIEW` · exit `1`.
 
+<img src="assets/concept.svg" alt="North averages +4 and south −2. Their equally weighted mean is +1, with a 95% interval from −2 to +4." width="100%">
+
+> Inspect the lower bound before claiming an improvement. It falls below zero with only two independent sites.
+
+<details>
+<summary>Inspect the JSON example</summary>
+
 Reported `summary`
 
 ```json
 {"paired_units":3,"mean_delta":1.0,"ci_lower":-2.0,"ci_upper":4.0,"draws":500,"clusters":2}
 ```
+
+</details>
 
 ## What changes when sites have different sizes?
 
@@ -40,7 +45,9 @@ In `details.cluster_means` the north averages 4 and the south −2. The site est
 - One sample lacks a partner.
 - Independent resampling loses the pairing.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · before" width="100%">
+## How it works
+
+Independent bootstrap can erase shared-unit structure. Join by unique sample IDs, reject incomplete pairing, and resample paired differences with a seeded generator.
 
 ## Quick start
 
@@ -58,11 +65,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 pairbootwitness examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="PairBootWitness terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Independent bootstrap can erase shared-unit structure. Join by unique sample IDs, reject incomplete pairing, and resample paired differences with a seeded generator.
+<img src="assets/demo.svg" alt="PairBootWitness terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -155,6 +158,8 @@ Percentile intervals assume independent, exchangeable resampling units (paired s
 [scipy](https://github.com/scipy/scipy). SciPy offers general paired bootstrap. This tool validates sample identity and completeness before a small deterministic percentile bootstrap.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

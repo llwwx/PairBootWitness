@@ -1,27 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="zh-CN">
-<title>PairBootWitness · 明确配对样本 ID 后计算自助法置信区间</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#78eac6" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#78eac6" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#78eac6" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#78eac6" text-anchor="start">数据与评估质量</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">PairBootWitness</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">明确配对样本 ID 后计算自助法置信区间</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="107" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="241.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">本地命令行</text>
-<rect x="307" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="339.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#78eac6"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">示例对照</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">before</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">—</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+<title id="title">PairBootWitness</title>
+<desc id="desc">每个站点只投一票</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="350.00" rx="0" fill="#fcf5e3" stroke="none" stroke-width="1" />
+<circle cx="917.00" cy="117.00" r="79.00" fill="#f1b744" stroke="none" stroke-width="1" />
+<path d="M827.00 130.00 L1005.00 130.00" fill="none" stroke="#fcf5e3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M827.00 138.00 L1005.00 138.00" fill="none" stroke="#fcf5e3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M827.00 146.00 L1005.00 146.00" fill="none" stroke="#fcf5e3" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M827.00 154.00 L1005.00 154.00" fill="none" stroke="#fcf5e3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M827.00 162.00 L1005.00 162.00" fill="none" stroke="#fcf5e3" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M827.00 170.00 L1005.00 170.00" fill="none" stroke="#fcf5e3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M827.00 178.00 L1005.00 178.00" fill="none" stroke="#fcf5e3" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M827.00 186.00 L1005.00 186.00" fill="none" stroke="#fcf5e3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M827.00 194.00 L1005.00 194.00" fill="none" stroke="#fcf5e3" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M827.00 202.00 L1005.00 202.00" fill="none" stroke="#fcf5e3" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M484 346 L693 112 L747 160 L814 93 L868 169 L940 120 L1015 186 L1129 63 L1200 124 V350 H0Z" fill="#a6bcac" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M456 350 L640 242 L736 223 L840 144 L931 223 L999 187 L1120 122 L1200 147 V350 H0Z" fill="#5c9683" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M840.00 144.00 L782.00 199.00" fill="none" stroke="#99baa7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M843.00 148.00 L785.00 203.00" fill="none" stroke="#99baa7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M846.00 152.00 L788.00 207.00" fill="none" stroke="#99baa7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M849.00 156.00 L791.00 211.00" fill="none" stroke="#99baa7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M852.00 160.00 L794.00 215.00" fill="none" stroke="#99baa7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M855.00 164.00 L797.00 219.00" fill="none" stroke="#99baa7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M858.00 168.00 L800.00 223.00" fill="none" stroke="#99baa7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M861.00 172.00 L803.00 227.00" fill="none" stroke="#99baa7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M864.00 176.00 L806.00 231.00" fill="none" stroke="#99baa7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M867.00 180.00 L809.00 235.00" fill="none" stroke="#99baa7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M870.00 184.00 L812.00 239.00" fill="none" stroke="#99baa7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M873.00 188.00 L815.00 243.00" fill="none" stroke="#99baa7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M876.00 192.00 L818.00 247.00" fill="none" stroke="#99baa7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M879.00 196.00 L821.00 251.00" fill="none" stroke="#99baa7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M392 350 L676 296 L817 229 L892 279 L1045 163 L1110 210 L1200 175 V350 H0Z" fill="#1b686b" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M892.00 279.00 L834.00 334.00" fill="none" stroke="#709e99" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M895.00 283.00 L837.00 338.00" fill="none" stroke="#709e99" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M898.00 287.00 L840.00 342.00" fill="none" stroke="#709e99" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M901.00 291.00 L843.00 346.00" fill="none" stroke="#709e99" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M904.00 295.00 L846.00 350.00" fill="none" stroke="#709e99" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M907.00 299.00 L849.00 354.00" fill="none" stroke="#709e99" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M910.00 303.00 L852.00 358.00" fill="none" stroke="#709e99" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M913.00 307.00 L855.00 362.00" fill="none" stroke="#709e99" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M916.00 311.00 L858.00 366.00" fill="none" stroke="#709e99" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M919.00 315.00 L861.00 370.00" fill="none" stroke="#709e99" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M922.00 319.00 L864.00 374.00" fill="none" stroke="#709e99" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M925.00 323.00 L867.00 378.00" fill="none" stroke="#709e99" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M928.00 327.00 L870.00 382.00" fill="none" stroke="#709e99" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M931.00 331.00 L873.00 386.00" fill="none" stroke="#709e99" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M518 350 L759 300 L838 309 L966 245 L1051 255 L1200 198 V350 H0Z" fill="#203647" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="737.00" cy="210.00" r="7.00" fill="#fcf5e3" stroke="#203647" stroke-width="2" />
+<path d="M737.00 183.00 L737.00 203.00" fill="none" stroke="#203647" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="737.0" y="175.0" fill="#203647" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="middle" letter-spacing="1.7" xml:space="preserve" >北站</text>
+<circle cx="1061.00" cy="254.00" r="7.00" fill="#fcf5e3" stroke="none" stroke-width="1" />
+<path d="M1061.00 262.00 L1061.00 278.00" fill="none" stroke="#fcf5e3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1061.0" y="301.0" fill="#fcf5e3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="middle" letter-spacing="1.7" xml:space="preserve" >南站</text>
+<g transform="translate(520 71) rotate(0) scale(1)">
+<path d="M-16 0 Q-5 -2 0 6 Q4 -3 17 0" fill="none" stroke="#203647" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(568 96) rotate(0) scale(0.74)">
+<path d="M-16 0 Q-5 -2 0 6 Q4 -3 17 0" fill="none" stroke="#203647" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(450 54) rotate(0) scale(0.65)">
+<path d="M-16 0 Q-5 -2 0 6 Q4 -3 17 0" fill="none" stroke="#203647" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="52.0" y="53.0" fill="#1b686b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >配对分析  /  自助抽样</text>
+<text x="52.0" y="171.0" fill="#203647" font-family="Georgia, 'Times New Roman', 'Songti SC', SimSun, 'Noto Serif CJK SC', serif" font-size="67.83" font-weight="700" text-anchor="start" letter-spacing="-2" xml:space="preserve" >PairBootWitness</text>
+<text x="52.0" y="230.0" fill="#203647" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="520" text-anchor="start" letter-spacing="-0.6" xml:space="preserve" >每个站点只投一票</text>
 </svg>
