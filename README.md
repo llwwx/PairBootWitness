@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="PairBootWitness · Estimate paired differences only over identical declared evaluation units." width="100%">
 
-**Estimate paired differences only over identical declared evaluation units.**
+**Bootstrap paired changes by sample or by independent site.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+Two plots share a northern site and one belongs to a southern site. Treating the three plots as independent gives the north twice the weight. Give each site one vote with `clusters`.
+
+```bash
+python pairbootwitness.py examples/sites.json --json
+```
+
+[Input](examples/sites.json) → [Full report](examples/sites.report.json) · `REVIEW` · exit `1`.
+
+Reported `summary`
+
+```json
+{"paired_units":3,"mean_delta":1.0,"ci_lower":-2.0,"ci_upper":4.0,"draws":500,"clusters":2}
+```
+
+## What changes when sites have different sizes?
+
+Supply a `clusters` object mapping every paired ID to a nonblank site ID. The two lists must first match exactly. For each site the tool averages `after − before`, then draws as many site means with replacement as there are sites. At least two sites are required. The point estimate and interval both target the **equally weighted mean of site means**.
+
+In `details.cluster_means` the north averages 4 and the south −2. The site estimate is 1, while the sample estimate without `clusters` is 2. The lower endpoint −2 falls below `min_lower: 0`. This tiny example illustrates weighting only. Dependence between sites would still invalidate the independence assumption.
 
 ## Why PairBootWitness?
 
@@ -126,7 +148,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Percentile interval assumes independent exchangeable paired units; it is not a cluster bootstrap, nor evidence of a causal effect.
+Percentile intervals assume independent, exchangeable resampling units (paired samples or site means). The result does not establish causality.
 
 ## Related projects
 

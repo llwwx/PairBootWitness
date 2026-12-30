@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="PairBootWitness · 明确配对样本 ID 后计算自助法置信区间" width="100%">
 
-**明确配对样本 ID 后计算自助法置信区间**
+**按配对样本或独立站点重采样，估计变化区间。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+北部站点有两个样方，南部只有一个。若直接对三个样方重采样，北部权重是南部的两倍。用 `clusters` 可让两站等权。
+
+```bash
+python pairbootwitness.py examples/sites.json --json
+```
+
+[输入](examples/sites.json) → [完整报告](examples/sites.report.json)，`REVIEW`，退出码 `1`。
+
+报告中的 `summary`
+
+```json
+{"paired_units":3,"mean_delta":1.0,"ci_lower":-2.0,"ci_upper":4.0,"draws":500,"clusters":2}
+```
+
+## 不同规模的站点如何计权？
+
+用 `clusters` 对象把每个配对 ID 映射到非空站点名。先核对两组 ID 完全一致，再按站点计算 `after − before` 均值。每次有放回抽取与站点数相等的站点均值，至少需要两个站点。点估计和区间都针对**各站点均值的等权平均**。
+
+`details.cluster_means` 中北部均值为 4，南部为 −2。等权结果是 1，省略 `clusters` 按样本计权则为 2。区间下端 −2 低于 `min_lower: 0`。小样例仅展示权重差异，若站点之间也相关，独立性假设仍不成立。
 
 ## 为什么用 PairBootWitness
 
@@ -126,7 +148,7 @@ pairbootwitness [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-区间解释依赖抽样单元的选择。
+百分位区间假设重采样单元（配对样本或站点均值）独立且可交换。结果不能证明因果关系。
 
 ## 开发验证
 

@@ -1,0 +1,37 @@
+{
+  "before": [
+    {
+      "id": "a",
+      "value": 0
+    },
+    {
+      "id": "b",
+      "value": 0
+    },
+    {
+      "id": "c",
+      "value": 0
+    }
+  ],
+  "after": [
+    {
+      "id": "a",
+      "value": 3
+    },
+    {
+      "id": "b",
+      "value": 5
+    },
+    {
+      "id": "c",
+      "value": -2
+    }
+  ],
+  "clusters": {
+    "a": "north",
+    "b": "north",
+    "c": "south"
+  },
+  "draws": 500,
+  "min_lower": 0
+}

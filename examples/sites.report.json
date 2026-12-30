@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "paired_units": 3,
+    "mean_delta": 1.0,
+    "ci_lower": -2.0,
+    "ci_upper": 4.0,
+    "draws": 500,
+    "clusters": 2
+  },
+  "details": {
+    "confidence": 0.95,
+    "seed": 42,
+    "cluster_means": [
+      {
+        "id": "north",
+        "units": 2,
+        "mean_delta": 4.0
+      },
+      {
+        "id": "south",
+        "units": 1,
+        "mean_delta": -2.0
+      }
+    ]
+  }
+}

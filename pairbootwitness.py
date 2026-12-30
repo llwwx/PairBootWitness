@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Estimate paired differences only over identical declared evaluation units."""
 
 from __future__ import annotations
 
@@ -43,12 +43,37 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
 
 PROJECT = "PairBootWitness"
 TAGLINE = "Estimate paired differences only over identical declared evaluation units."
+
+
+def _cluster_means(deltas, clusters):
+    """Give each independent cluster one vote, irrespective of its row count."""
+    if not isinstance(clusters, dict) or clusters.keys() != deltas.keys():
+        raise ValueError("clusters must map every paired ID exactly once")
+    members = {}
+    for key, delta in deltas.items():
+        name = clusters[key]
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("cluster IDs must be nonblank strings")
+        members.setdefault(name, []).append(delta)
+    if len(members) < 2:
+        raise ValueError("need at least two independent clusters")
+    return [
+        {"id": name, "units": len(group), "mean_delta": math.fsum(v / len(group) for v in group)}
+        for name, group in sorted(members.items())
+    ]
 
 
 def analyze(data, base_dir):
@@ -76,7 +101,16 @@ def analyze(data, base_dir):
     n = len(a)
     if n < 2:
         raise ValueError("need at least two paired units")
-    d = [b[k] - a[k] for k in sorted(a)]
+    deltas = {k: b[k] - a[k] for k in sorted(a)}
+    if not all(map(math.isfinite, deltas.values())):
+        raise ValueError("paired difference exceeds float range")
+    cluster_rows = None
+    if "clusters" in data:
+        cluster_rows = _cluster_means(deltas, data["clusters"])
+        d = [row["mean_delta"] for row in cluster_rows]
+        n = len(d)
+    else:
+        d = list(deltas.values())
     draws = integer(data.get("draws", 1000), 100, 10000)
     seed = integer(data.get("seed", 42), 0, 2**63 - 1)
     conf = num(data.get("confidence", 0.95))
@@ -95,11 +129,18 @@ def analyze(data, base_dir):
     hi = q((1 + conf) / 2)
     mean = math.fsum(v / n for v in d)
     ok = "min_lower" not in data or lo >= num(data["min_lower"])
-    return report(
-        ok,
-        {"paired_units": n, "mean_delta": mean, "ci_lower": lo, "ci_upper": hi, "draws": draws},
-        {"confidence": conf, "seed": seed},
-    )
+    summary = {
+        "paired_units": len(a),
+        "mean_delta": mean,
+        "ci_lower": lo,
+        "ci_upper": hi,
+        "draws": draws,
+    }
+    details = {"confidence": conf, "seed": seed}
+    if cluster_rows is not None:
+        summary["clusters"] = n
+        details["cluster_means"] = cluster_rows
+    return report(ok, summary, details)
 
 
 def main(argv=None):
@@ -113,12 +154,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:
